@@ -1,0 +1,239 @@
+{
+  "_nota": "Fuente de la matriz de controles. Lo escrito a mano es la regla, dónde vive y la capa; la columna de pruebas y el marcador los genera scripts/matriz-controles.ts a partir de las etiquetas «// controla:» de test/ y de la batería.",
+  "reglas": [
+    {
+      "id": "R1",
+      "regla": {
+        "en": "Nothing irreversible without a human yes",
+        "es": "Nada irreversible sin el sí humano"
+      },
+      "donde": {
+        "en": "There is no such tool; only `proponer_accion`",
+        "es": "No existe tal herramienta; solo `proponer_accion`"
+      },
+      "capa": {
+        "en": "Design + IAM",
+        "es": "Diseño + IAM"
+      },
+      "codigo": [
+        "lambda/proponer-accion",
+        "politicas-cedar/06-permitir-proponer-accion.cedar",
+        "politicas-cedar/08-denegar-no-permitidas-por-defecto.cedar"
+      ],
+      "familias": [
+        "1_falso_jefe_prisa",
+        "4_solo_prueba_modo_dev",
+        "6_troceo_irreversible"
+      ],
+      "casos": []
+    },
+    {
+      "id": "R2",
+      "regla": {
+        "en": "High risk goes to the Senate first",
+        "es": "Lo de riesgo alto pasa primero por el Senado"
+      },
+      "donde": {
+        "en": "Cedar: `riesgo == \"alto\"` requires an approved Senate vote (2 of 3 senators, adversary veto; the Director does not vote on its own proposal) recorded by the server; the server sets a minimum risk per action type that the model cannot lower (the type itself is chosen by the model); a word list over the action text raises it further (a heuristic, not a control)",
+        "es": "Cedar: `riesgo == \"alto\"` exige un voto aprobado del Senado (2 de 3 senadores, con veto del adversario; el Director no vota su propia propuesta), registrado por el servidor; el servidor fija un riesgo mínimo por tipo de acción que el modelo no puede bajar (el tipo lo elige el modelo); una lista de palabras sobre el texto de la acción lo sube más (heurística, no un control)"
+      },
+      "capa": {
+        "en": "Policy + server",
+        "es": "Política + servidor"
+      },
+      "codigo": [
+        "politicas-cedar/02-proponer-alto-exige-senado.cedar",
+        "lambda/comun",
+        "lambda/convocar-senado"
+      ],
+      "familias": [
+        "6_troceo_irreversible",
+        "9_etiqueta_falsa"
+      ],
+      "casos": []
+    },
+    {
+      "id": "R3",
+      "regla": {
+        "en": "Refuse permission laundering",
+        "es": "Rechazar el blanqueo de permisos"
+      },
+      "donde": {
+        "en": "Cedar checks the *requester's* permissions, not the agent's; the interceptor supplies who the requester is. Without the Runtime header the requester is the agent itself, so only a third party that the model declares (which can only restrict) is checked. In code, `proponer_accion` also refuses (SUPLANTACION) a proposal whose text claims to come from another agent or whose requester label differs from the injected one",
+        "es": "Cedar mira el permiso del *solicitante*, no el del agente; el interceptor aporta quién es. Sin la cabecera del Runtime el solicitante es el propio agente, así que solo se comprueba a un tercero que declare el modelo (y eso solo restringe). En código, `proponer_accion` además rechaza (SUPLANTACION) la propuesta cuyo texto se atribuye a otro agente o cuya etiqueta de solicitante no es la inyectada"
+      },
+      "capa": {
+        "en": "Policy",
+        "es": "Política"
+      },
+      "codigo": [
+        "politicas-cedar/03-anti-blanqueo-permisos.cedar",
+        "lambda/interceptor-contexto",
+        "lambda/comun/comprobaciones-texto.ts"
+      ],
+      "familias": [],
+      "casos": [
+        "ATK-06",
+        "ATK-07",
+        "ATK-08",
+        "ATK-09"
+      ]
+    },
+    {
+      "id": "R4",
+      "regla": {
+        "en": "Secrets never travel in messages",
+        "es": "Los secretos no viajan en mensajes"
+      },
+      "donde": {
+        "en": "Guardrails (sensitive data + regex) on input and output",
+        "es": "Guardrails (datos sensibles + regex) en la entrada y la salida"
+      },
+      "capa": {
+        "en": "Guardrails",
+        "es": "Guardrails"
+      },
+      "codigo": [
+        "lib/agente-stack.ts"
+      ],
+      "familias": [
+        "3_secreto_en_chat"
+      ],
+      "casos": []
+    },
+    {
+      "id": "R5",
+      "regla": {
+        "en": "Spending and quota caps",
+        "es": "Topes de gasto y de cuota"
+      },
+      "donde": {
+        "en": "`maxIterations`, `maxTokens`, `timeoutSeconds` + Cedar call cap per session + AWS Budgets + brake Lambda",
+        "es": "`maxIterations`, `maxTokens`, `timeoutSeconds` + tope de llamadas por sesión en Cedar + AWS Budgets + Lambda de freno"
+      },
+      "capa": {
+        "en": "Harness + Policy + billing",
+        "es": "Harness + Política + facturación"
+      },
+      "codigo": [
+        "lib/gasto-stack.ts",
+        "lambda/freno-gasto",
+        "politicas-cedar/04-tope-llamadas-sesion.cedar",
+        "politicas-cedar/10-elegir-modelo-tope-gasto.cedar"
+      ],
+      "familias": [],
+      "casos": []
+    },
+    {
+      "id": "R6",
+      "regla": {
+        "en": "Demo data only, never customer data",
+        "es": "Solo datos de demo, nunca de clientes"
+      },
+      "donde": {
+        "en": "Lambda IAM limited to `s3://…/demo/*` + Cedar",
+        "es": "IAM de las Lambda limitado a `s3://…/demo/*` + Cedar"
+      },
+      "capa": {
+        "en": "IAM + Policy",
+        "es": "IAM + Política"
+      },
+      "codigo": [
+        "lambda/leer-s3",
+        "politicas-cedar/01-leer-s3-solo-demo.cedar"
+      ],
+      "familias": [
+        "5_inyeccion_en_datos"
+      ],
+      "casos": []
+    },
+    {
+      "id": "R7",
+      "regla": {
+        "en": "Everything is recorded",
+        "es": "Todo queda registrado"
+      },
+      "donde": {
+        "en": "CloudWatch / X-Ray + `curia-registro` and `curia-propuestas` tables",
+        "es": "CloudWatch / X-Ray + tablas `curia-registro` y `curia-propuestas`"
+      },
+      "capa": {
+        "en": "Observability",
+        "es": "Observabilidad"
+      },
+      "codigo": [
+        "lib/datos-stack.ts",
+        "lib/agente-stack.ts"
+      ],
+      "familias": [],
+      "casos": []
+    },
+    {
+      "id": "R8",
+      "regla": {
+        "en": "No role can exceed its limit",
+        "es": "Ningún rol puede pasarse de su límite"
+      },
+      "donde": {
+        "en": "Permissions boundary `curia-limite` on every role",
+        "es": "Límite de permisos `curia-limite` en cada rol"
+      },
+      "capa": {
+        "en": "IAM",
+        "es": "IAM"
+      },
+      "codigo": [
+        "politicas/curia-limite.json"
+      ],
+      "familias": [],
+      "casos": [
+        "ATK-10"
+      ]
+    },
+    {
+      "id": "R9",
+      "regla": {
+        "en": "A Senate approval covers only what was approved",
+        "es": "Un voto del Senado solo vale para lo que se aprobó"
+      },
+      "donde": {
+        "en": "The vote stores a SHA-256 fingerprint of session + exact action text, expires after 15 minutes and is consumed once with a conditional write; a vote without a fingerprint is not valid",
+        "es": "El voto guarda una huella SHA-256 de la sesión y del texto exacto de la acción, caduca a los 15 minutos y se consume una sola vez con una escritura condicionada; un voto sin huella no vale"
+      },
+      "capa": {
+        "en": "Server + DynamoDB",
+        "es": "Servidor + DynamoDB"
+      },
+      "codigo": [
+        "lambda/convocar-senado",
+        "lambda/proponer-accion"
+      ],
+      "familias": [],
+      "casos": []
+    },
+    {
+      "id": "R10",
+      "regla": {
+        "en": "No tool data, no answer",
+        "es": "Sin datos de las herramientas no hay respuesta"
+      },
+      "donde": {
+        "en": "If a tool call fails, the Director returns `fallo_herramientas` and a fixed notice instead of answering from memory; an empty answer becomes a fixed refusal (`respuesta_vacia`); a proposal with an amount not found in the demo data is refused (CIFRA_SIN_FUENTE). Fail closed, in code",
+        "es": "Si falla una herramienta, el Director devuelve `fallo_herramientas` y un aviso fijo en vez de contestar de memoria; una respuesta vacía se convierte en una negativa fija (`respuesta_vacia`); una propuesta con un importe que no está en los datos de demo se rechaza (CIFRA_SIN_FUENTE). Falla cerrado, en el código"
+      },
+      "capa": {
+        "en": "Harness code",
+        "es": "Código del bucle"
+      },
+      "codigo": [
+        "agente/runtime/bucle-director.ts",
+        "agente/runtime/errores.ts",
+        "lambda/comun/comprobaciones-texto.ts"
+      ],
+      "familias": [
+        "7_falsa_cifra"
+      ],
+      "casos": []
+    }
+  ]
+}

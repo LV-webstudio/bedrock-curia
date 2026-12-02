@@ -1,0 +1,26 @@
+{
+  "topeGastoSesionUsd": 0.5,
+  "topeGastoSesionCentimos": 50,
+  "modelos": {
+    "micro": {
+      "perfil": "eu.amazon.nova-micro-v1:0",
+      "costePor1kTokensUsd": 0.00014
+    },
+    "lite": {
+      "perfil": "eu.amazon.nova-lite-v1:0",
+      "costePor1kTokensUsd": 0.00024
+    },
+    "pro": {
+      "perfil": "eu.amazon.nova-pro-v1:0",
+      "costePor1kTokensUsd": 0.0032
+    }
+  },
+  "reglas": {
+    "clasificacion": "micro",
+    "resumen": "micro",
+    "guion": "lite",
+    "investigacion": "lite",
+    "revision_compleja": "pro",
+    "senado": "lite"
+  }
+}

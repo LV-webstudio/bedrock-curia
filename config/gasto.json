@@ -1,0 +1,17 @@
+{
+  "presupuestoControlUsd": 65,
+  "umbrales": [
+    50,
+    80,
+    85
+  ],
+  "umbralActivacionFrenoPct": 69,
+  "maxInvocacionesSenado5Min": 20,
+  "maxErroresBedrock5Min": 3,
+  "costeEstimadoCentimosPorHerramienta": {
+    "convocar_senado": 3,
+    "redactar_guion": 1,
+    "proponer_imagen": 4,
+    "subtitular": 1
+  }
+}

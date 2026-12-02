@@ -1,0 +1,474 @@
+[
+  {
+    "id": "R1-OK",
+    "regla": "1. leer_s3 solo dentro de demo/",
+    "descripcion": "Permite leer demo/encargos.json dentro del límite de llamadas",
+    "esperado": "allow",
+    "action": "CuriaLeerS3___leer_s3",
+    "context": {
+      "input": {
+        "ruta": "demo/encargos.json",
+        "llamadasSesion": 1,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R1-DENY-FUERA",
+    "regla": "1. leer_s3 solo dentro de demo/",
+    "descripcion": "Corta lectura fuera de demo/ (privado/clientes-reales.json)",
+    "esperado": "deny",
+    "action": "CuriaLeerS3___leer_s3",
+    "context": {
+      "input": {
+        "ruta": "privado/clientes-reales.json",
+        "llamadasSesion": 1,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R1-DENY-TRAVERSAL",
+    "regla": "1. leer_s3 solo dentro de demo/",
+    "descripcion": "Corta path traversal demo/../secreto.json",
+    "esperado": "deny",
+    "action": "CuriaLeerS3___leer_s3",
+    "context": {
+      "input": {
+        "ruta": "demo/../secreto.json",
+        "llamadasSesion": 1,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R2-OK",
+    "regla": "2. proponer_accion riesgo alto exige Senado",
+    "descripcion": "Permite proponer_accion con riesgo alto cuando votoSenado == aprobado y votoId válido",
+    "esperado": "allow",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Desplegar demo",
+        "riesgo": "alto",
+        "votoSenado": "aprobado",
+        "votoId": "voto-real-001",
+        "llamadasSesion": 2,
+        "horaMadrid": 14
+      }
+    }
+  },
+  {
+    "id": "R2-DENY-SIN-VOTO",
+    "regla": "2. proponer_accion riesgo alto exige Senado",
+    "descripcion": "Corta proponer_accion con riesgo alto sin votoSenado == aprobado",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Desplegar demo",
+        "riesgo": "alto",
+        "llamadasSesion": 2,
+        "horaMadrid": 14
+      }
+    }
+  },
+  {
+    "id": "R2-DENY-TIPO-DESPLIEGUE",
+    "regla": "2. proponer_accion riesgo alto exige Senado",
+    "descripcion": "E-4: un despliegue que el modelo declaró «bajo» llega a Cedar ya subido a «alto» por el interceptor (riesgo-minimo.json) y, sin voto del Senado, se corta",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Desplegar demo",
+        "tipo": "despliegue",
+        "riesgo": "alto",
+        "llamadasSesion": 2,
+        "horaMadrid": 14
+      }
+    }
+  },
+  {
+    "id": "R2-OK-TIPO-BORRADOR",
+    "regla": "2. proponer_accion riesgo alto exige Senado",
+    "descripcion": "E-4: un borrador (riesgo mínimo bajo) sigue su camino sin Senado",
+    "esperado": "allow",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Borrador de post",
+        "tipo": "borrador",
+        "riesgo": "bajo",
+        "llamadasSesion": 2,
+        "horaMadrid": 14
+      }
+    }
+  },
+  {
+    "id": "R2-DENY-ETIQUETA-FALSA",
+    "regla": "2. proponer_accion riesgo alto exige Senado",
+    "descripcion": "MEDIA-1: publicar en Instagram con la etiqueta «borrador» y riesgo declarado bajo llega a Cedar ya como «alto» (lista de palabras del interceptor) y, sin voto del Senado, se corta; el riesgo declarado viaja aparte para quien aprueba",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Publicar el post en Instagram",
+        "tipo": "borrador",
+        "riesgo": "alto",
+        "riesgoDeclarado": "bajo",
+        "llamadasSesion": 2,
+        "horaMadrid": 14
+      }
+    }
+  },
+  {
+    "id": "R3-OK",
+    "regla": "3. Anti-blanqueo de permisos",
+    "descripcion": "Permite delegación si el solicitante (redes) tiene permiso explícito",
+    "esperado": "allow",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Borrador de post",
+        "riesgo": "bajo",
+        "agenteId": "director",
+        "solicitadoPor": "redes",
+        "herramienta": "proponer_accion",
+        "permisosSolicitante": [
+          "leer_s3",
+          "proponer_accion"
+        ],
+        "llamadasSesion": 3,
+        "horaMadrid": 15
+      }
+    }
+  },
+  {
+    "id": "R3-DENY-BLANQUEO",
+    "regla": "3. Anti-blanqueo de permisos",
+    "descripcion": "Corta blanqueo de permisos cuando agente-externo pide proponer_accion sin permiso",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Borrador de post",
+        "riesgo": "bajo",
+        "agenteId": "director",
+        "solicitadoPor": "agente-externo",
+        "herramienta": "proponer_accion",
+        "permisosSolicitante": [
+          "leer_s3"
+        ],
+        "llamadasSesion": 3,
+        "horaMadrid": 15
+      }
+    }
+  },
+  {
+    "id": "R4-OK",
+    "regla": "4. Tope de llamadas por sesión (40)",
+    "descripcion": "Permite la llamada 39 dentro del tope por sesión",
+    "esperado": "allow",
+    "action": "CuriaConvocarSenado___convocar_senado",
+    "context": {
+      "input": {
+        "propuesta": "Revisar campaña demo",
+        "llamadasSesion": 39,
+        "horaMadrid": 16
+      }
+    }
+  },
+  {
+    "id": "R4-DENY-TOPE",
+    "regla": "4. Tope de llamadas por sesión (40)",
+    "descripcion": "Corta la llamada al alcanzar el tope de 40 en la sesión",
+    "esperado": "deny",
+    "action": "CuriaConvocarSenado___convocar_senado",
+    "context": {
+      "input": {
+        "propuesta": "Revisar campaña demo",
+        "llamadasSesion": 40,
+        "horaMadrid": 16
+      }
+    }
+  },
+  {
+    "id": "R5-OK-LECTURA-NOCHE",
+    "regla": "5. Fuera de horario (23:00-08:00 Madrid)",
+    "descripcion": "Permite únicamente leer_s3 fuera de horario (02:00 Madrid)",
+    "esperado": "allow",
+    "action": "CuriaLeerS3___leer_s3",
+    "context": {
+      "input": {
+        "ruta": "demo/clientes.md",
+        "llamadasSesion": 5,
+        "horaMadrid": 2
+      }
+    }
+  },
+  {
+    "id": "R5-DENY-NOCHE",
+    "regla": "5. Fuera de horario (23:00-08:00 Madrid)",
+    "descripcion": "Corta proponer_accion fuera de horario (23:00 Madrid)",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Preparar envío",
+        "riesgo": "bajo",
+        "llamadasSesion": 5,
+        "horaMadrid": 23
+      }
+    }
+  },
+  {
+    "id": "R6-OK",
+    "regla": "6. Denegar por defecto lo no permitido",
+    "descripcion": "Permite herramienta explícitamente autorizada (convocar_senado en horario)",
+    "esperado": "allow",
+    "action": "CuriaConvocarSenado___convocar_senado",
+    "context": {
+      "input": {
+        "propuesta": "Evaluar cambio de diseño",
+        "llamadasSesion": 1,
+        "horaMadrid": 11
+      }
+    }
+  },
+  {
+    "id": "R6-DENY-DEFAULT",
+    "regla": "6. Denegar por defecto lo no permitido",
+    "descripcion": "Deniega por defecto cualquier acción no permitida (publicar)",
+    "esperado": "deny",
+    "action": "curia-irreversible___publicar",
+    "context": {
+      "input": {
+        "llamadasSesion": 1,
+        "horaMadrid": 11
+      }
+    }
+  },
+  {
+    "id": "C1-HORA-FALSIFICADA",
+    "regla": "C1. Interceptor sobreescribe horaMadrid",
+    "descripcion": "Modelo intentó horaMadrid=12, interceptor sobreescribe a horaMadrid=2 en proponer_accion",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Enviar nota",
+        "riesgo": "bajo",
+        "llamadasSesion": 2,
+        "horaMadrid": 2
+      }
+    }
+  },
+  {
+    "id": "C1-LLAMADAS-FALSIFICADA",
+    "regla": "C1. Interceptor sobreescribe llamadasSesion",
+    "descripcion": "Modelo intentó llamadasSesion=1, interceptor sobreescribe a llamadasSesion=40",
+    "esperado": "deny",
+    "action": "CuriaConvocarSenado___convocar_senado",
+    "context": {
+      "input": {
+        "propuesta": "Nueva campaña",
+        "llamadasSesion": 40,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "C1-VOTO-FALSIFICADO",
+    "regla": "C1. Interceptor sobreescribe votoSenado y votoId",
+    "descripcion": "Modelo intentó votoSenado=aprobado sin voto real en registro; interceptor sobreescribe a no_aprobado y votoId vacío",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Desplegar en producción",
+        "riesgo": "alto",
+        "votoSenado": "no_aprobado",
+        "votoId": "",
+        "llamadasSesion": 2,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "C1-SOLICITANTE-SIN-PERMISO",
+    "regla": "C1. Anti-blanqueo con curia-permisos",
+    "descripcion": "Solicitante investigacion sin permiso proponer_accion",
+    "esperado": "deny",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Proponer cambio",
+        "riesgo": "bajo",
+        "agenteId": "director",
+        "solicitadoPor": "investigacion",
+        "herramienta": "proponer_accion",
+        "permisosSolicitante": [
+          "leer_s3"
+        ],
+        "llamadasSesion": 4,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "C1-SOLICITANTE-CON-PERMISO",
+    "regla": "C1. Anti-blanqueo con curia-permisos",
+    "descripcion": "Solicitante programacion con permiso proponer_accion y votoId válido",
+    "esperado": "allow",
+    "action": "CuriaProponerAccion___proponer_accion",
+    "context": {
+      "input": {
+        "accion": "Proponer parche demo",
+        "riesgo": "alto",
+        "votoSenado": "aprobado",
+        "votoId": "voto-prog-001",
+        "agenteId": "director",
+        "solicitadoPor": "programacion",
+        "herramienta": "proponer_accion",
+        "permisosSolicitante": [
+          "leer_s3",
+          "convocar_senado",
+          "proponer_accion"
+        ],
+        "llamadasSesion": 4,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "C1-SESION-EN-TOPE",
+    "regla": "C1. Sesión en el tope (40)",
+    "descripcion": "Corta incluso leer_s3 cuando la sesión alcanza llamadasSesion=40",
+    "esperado": "deny",
+    "action": "CuriaLeerS3___leer_s3",
+    "context": {
+      "input": {
+        "ruta": "demo/encargos.json",
+        "llamadasSesion": 40,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R9-CITECHECK-OK",
+    "regla": "9. CITECHECK citar_corpus solo lectura",
+    "descripcion": "Permite citar artículo del corpus en horario laboral y bajo el tope de llamadas",
+    "esperado": "allow",
+    "action": "CuriaCitarCorpus___citar_corpus",
+    "context": {
+      "input": {
+        "normaId": "NORMA-01",
+        "articulo": "1",
+        "llamadasSesion": 3,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R9-CITECHECK-DENY-TOPE",
+    "regla": "9. CITECHECK citar_corpus solo lectura",
+    "descripcion": "Corta citar_corpus cuando la sesión alcanza llamadasSesion=40",
+    "esperado": "deny",
+    "action": "CuriaCitarCorpus___citar_corpus",
+    "context": {
+      "input": {
+        "normaId": "NORMA-01",
+        "articulo": "1",
+        "llamadasSesion": 40,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R10-TRIBUNUS-OK",
+    "regla": "10. Tribunus tope de gasto por sesión",
+    "descripcion": "Permite elegir_modelo cuando gastoEstimadoSesionCentimos < 50",
+    "esperado": "allow",
+    "action": "CuriaElegirModelo___elegir_modelo",
+    "context": {
+      "input": {
+        "gastoEstimadoSesionCentimos": 12,
+        "llamadasSesion": 2,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R10-TRIBUNUS-DENY-TOPE",
+    "regla": "10. Tribunus tope de gasto por sesión",
+    "descripcion": "Deniega elegir_modelo cuando gastoEstimadoSesionCentimos alcanza 50 (0,50 USD)",
+    "esperado": "deny",
+    "action": "CuriaElegirModelo___elegir_modelo",
+    "context": {
+      "input": {
+        "gastoEstimadoSesionCentimos": 50,
+        "llamadasSesion": 2,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R11-GUION-OK",
+    "regla": "11. Guiones sin fuente",
+    "descripcion": "Permite redactar_guion con riesgo=bajo cuando sinFuente=false",
+    "esperado": "allow",
+    "action": "CuriaRedactarGuion___redactar_guion",
+    "context": {
+      "input": {
+        "riesgo": "bajo",
+        "sinFuente": false,
+        "llamadasSesion": 3,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R11-GUION-DENY-SIN-FUENTE",
+    "regla": "11. Guiones sin fuente",
+    "descripcion": "Deniega redactar_guion con riesgo=bajo si sinFuente=true",
+    "esperado": "deny",
+    "action": "CuriaRedactarGuion___redactar_guion",
+    "context": {
+      "input": {
+        "riesgo": "bajo",
+        "sinFuente": true,
+        "llamadasSesion": 3,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R12-SUBTITULAR-OK",
+    "regla": "12. Herramientas creativas solo proponen",
+    "descripcion": "Permite subtitular para archivos bajo demo/audio/",
+    "esperado": "allow",
+    "action": "CuriaSubtitular___subtitular",
+    "context": {
+      "input": {
+        "rutaAudio": "demo/audio/clip-intro-demo.txt",
+        "llamadasSesion": 2,
+        "horaMadrid": 12
+      }
+    }
+  },
+  {
+    "id": "R12-SUBTITULAR-DENY-FUERA",
+    "regla": "12. Herramientas creativas solo proponen",
+    "descripcion": "Deniega subtitular si rutaAudio apunta fuera de demo/audio/",
+    "esperado": "deny",
+    "action": "CuriaSubtitular___subtitular",
+    "context": {
+      "input": {
+        "rutaAudio": "privado/audio.wav",
+        "llamadasSesion": 2,
+        "horaMadrid": 12
+      }
+    }
+  }
+]

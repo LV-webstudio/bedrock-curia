@@ -1,0 +1,19 @@
+{
+  "descripcion": "Riesgo MÍNIMO por tipo de acción. Lo aplica el servidor (interceptor y lambda proponer_accion): el modelo puede declarar más riesgo, nunca menos. Un tipo ausente o desconocido cuenta como «alto» (falla cerrado). El tipo lo elige el modelo: por eso el servidor también lee la acción (palabras como publicar, pagar, borrar o enviar fuerzan «alto») y la persona que aprueba ve el tipo y el riesgo declarado.",
+  "porDefecto": "alto",
+  "tipos": {
+    "borrador": "bajo",
+    "informe-interno": "bajo",
+    "consulta": "bajo",
+    "cambio-codigo": "medio",
+    "configuracion": "medio",
+    "publicacion": "alto",
+    "despliegue": "alto",
+    "pago": "alto",
+    "borrado": "alto",
+    "envio-externo": "alto",
+    "permisos": "alto",
+    "datos-personales": "alto",
+    "gasto": "alto"
+  }
+}

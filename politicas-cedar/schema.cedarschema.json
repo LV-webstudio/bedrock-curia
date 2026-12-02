@@ -1,0 +1,113 @@
+{
+  "AgentCore": {
+    "commonTypes": {
+      "ToolInput": {
+        "type": "Record",
+        "attributes": {
+          "ruta": { "type": "String", "required": false },
+          "listar": { "type": "Boolean", "required": false },
+          "accion": { "type": "String", "required": false },
+          "tipo": { "type": "String", "required": false },
+          "riesgo": { "type": "String", "required": false },
+          "riesgoDeclarado": { "type": "String", "required": false },
+          "solicitante": { "type": "String", "required": false },
+          "motivo": { "type": "String", "required": false },
+          "propuesta": { "type": "String", "required": false },
+          "sesionId": { "type": "String", "required": false },
+          "votoSenado": { "type": "String", "required": false },
+          "votoId": { "type": "String", "required": false },
+          "solicitadoPor": { "type": "String", "required": false },
+          "agenteId": { "type": "String", "required": false },
+          "permisosSolicitante": {
+            "type": "Set",
+            "element": { "type": "String" },
+            "required": false
+          },
+          "herramienta": { "type": "String", "required": false },
+          "llamadasSesion": { "type": "Long", "required": false },
+          "horaMadrid": { "type": "Long", "required": false },
+          "gastoEstimadoSesionCentimos": { "type": "Long", "required": false },
+          "sinFuente": { "type": "Boolean", "required": false },
+          "rutaAudio": { "type": "String", "required": false },
+          "normaId": { "type": "String", "required": false },
+          "articulo": { "type": "String", "required": false }
+        }
+      },
+      "CuriaContext": {
+        "type": "Record",
+        "attributes": {
+          "input": { "type": "ToolInput", "required": true }
+        }
+      }
+    },
+    "entityTypes": {
+      "IamEntity": {},
+      "Gateway": {}
+    },
+    "actions": {
+      "CuriaLeerS3___leer_s3": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaProponerAccion___proponer_accion": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaConvocarSenado___convocar_senado": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaCitarCorpus___citar_corpus": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaElegirModelo___elegir_modelo": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaRedactarGuion___redactar_guion": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaProponerImagen___proponer_imagen": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "CuriaSubtitular___subtitular": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      },
+      "curia-irreversible___publicar": {
+        "appliesTo": {
+          "principalTypes": ["IamEntity"],
+          "resourceTypes": ["Gateway"],
+          "context": { "type": "CuriaContext" }
+        }
+      }
+    }
+  }
+}

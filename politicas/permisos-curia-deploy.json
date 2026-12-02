@@ -1,0 +1,163 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ServiciosDelProyectoSoloFrankfurt",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:*",
+        "s3:*",
+        "lambda:*",
+        "dynamodb:*",
+        "logs:*",
+        "kms:*",
+        "bedrock:*",
+        "bedrock-agentcore:*",
+        "bedrock-agentcore-control:*",
+        "cloudwatch:*",
+        "events:*",
+        "ssm:*",
+        "ecr:*",
+        "sns:*",
+        "secretsmanager:*",
+        "xray:*",
+        "apigateway:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1"
+        }
+      }
+    },
+    {
+      "Sid": "AsumirRolesCDK",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": "arn:aws:iam::<CUENTA>:role/cdk-hnb659fds-*"
+    },
+    {
+      "Sid": "IAMLecturaYPass",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole",
+        "iam:GetRolePolicy",
+        "iam:ListRolePolicies",
+        "iam:ListAttachedRolePolicies",
+        "iam:GetPolicy",
+        "iam:GetPolicyVersion",
+        "iam:ListPolicyVersions",
+        "iam:PassRole",
+        "iam:TagRole",
+        "iam:UntagRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::<CUENTA>:role/curia-*",
+        "arn:aws:iam::<CUENTA>:role/cdk-hnb659fds-*",
+        "arn:aws:iam::<CUENTA>:policy/curia-*"
+      ]
+    },
+    {
+      "Sid": "IAMEscrituraSoloConLimite",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:PutRolePolicy",
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy",
+        "iam:DeleteRolePolicy",
+        "iam:UpdateAssumeRolePolicy",
+        "iam:DeleteRole",
+        "iam:PutRolePermissionsBoundary"
+      ],
+      "Resource": "arn:aws:iam::<CUENTA>:role/curia-*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PermissionsBoundary": "arn:aws:iam::<CUENTA>:policy/curia-limite"
+        }
+      }
+    },
+    {
+      "Sid": "PoliticasDeLaApp",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreatePolicy",
+        "iam:DeletePolicy",
+        "iam:CreatePolicyVersion",
+        "iam:DeletePolicyVersion"
+      ],
+      "Resource": "arn:aws:iam::<CUENTA>:policy/curia-app-*"
+    },
+    {
+      "Sid": "RolesVinculados",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::<CUENTA>:role/aws-service-role/*"
+    },
+    {
+      "Sid": "PresupuestoSoloLectura",
+      "Effect": "Allow",
+      "Action": [
+        "budgets:ViewBudget",
+        "budgets:DescribeBudgetAction*",
+        "ce:Get*",
+        "ce:Describe*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IdentidadYLectura",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "iam:ListRoles",
+        "servicequotas:Get*",
+        "servicequotas:List*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NoTocarseNiTocarLosControles",
+      "Effect": "Deny",
+      "Action": "iam:*",
+      "Resource": [
+        "arn:aws:iam::<CUENTA>:role/curia-deploy",
+        "arn:aws:iam::<CUENTA>:role/curia-budgets-ejecucion",
+        "arn:aws:iam::<CUENTA>:policy/curia-limite",
+        "arn:aws:iam::<CUENTA>:policy/curia-budget-bloqueo",
+        "arn:aws:iam::<CUENTA>:policy/curia-cfn-exec"
+      ]
+    },
+    {
+      "Sid": "NoQuitarElLimite",
+      "Effect": "Deny",
+      "Action": "iam:DeleteRolePermissionsBoundary",
+      "Resource": "*"
+    },
+    {
+      "Sid": "Nunca",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateUser",
+        "iam:CreateAccessKey",
+        "iam:CreateLoginProfile",
+        "iam:UpdateLoginProfile",
+        "iam:AttachUserPolicy",
+        "iam:PutUserPolicy",
+        "iam:AttachGroupPolicy",
+        "iam:PutGroupPolicy",
+        "iam:AddUserToGroup",
+        "iam:DeleteUser",
+        "organizations:*",
+        "account:*",
+        "aws-portal:*",
+        "budgets:ModifyBudget",
+        "budgets:DeleteBudgetAction",
+        "budgets:UpdateBudgetAction",
+        "budgets:ExecuteBudgetAction",
+        "budgets:CreateBudgetAction"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

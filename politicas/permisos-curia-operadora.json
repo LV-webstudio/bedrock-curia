@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SoloPuedeAsumirElRolDeDespliegue",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": "arn:aws:iam::<CUENTA>:role/curia-deploy"
+    },
+    {
+      "Sid": "LecturaPropia",
+      "Effect": "Allow",
+      "Action": [
+        "iam:ListMFADevices",
+        "iam:GetUser"
+      ],
+      "Resource": "arn:aws:iam::<CUENTA>:user/curia-operadora"
+    }
+  ]
+}

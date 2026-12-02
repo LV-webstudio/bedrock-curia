@@ -1,0 +1,80 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RuntimeFrankfurt",
+      "Effect": "Allow",
+      "Action": [
+        "logs:*",
+        "xray:Put*",
+        "xray:GetSamplingTargets",
+        "xray:GetSamplingRules",
+        "bedrock:ApplyGuardrail",
+        "bedrock:Retrieve*",
+        "bedrock-agentcore:*",
+        "dynamodb:*",
+        "s3:*",
+        "kms:Decrypt",
+        "kms:GenerateDataKey*",
+        "ssm:GetParameter*",
+        "secretsmanager:GetSecretValue",
+        "lambda:InvokeFunction",
+        "lambda:GetFunction",
+        "sns:Publish",
+        "events:PutEvents",
+        "ecr:BatchGetImage",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:GetAuthorizationToken",
+        "cloudwatch:PutMetricData"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "eu-central-1"
+        }
+      }
+    },
+    {
+      "Sid": "BedrockInferenciaUE",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:Invoke*",
+        "bedrock:Converse*",
+        "bedrock:GetInferenceProfile"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": [
+            "eu-central-1",
+            "eu-central-2",
+            "eu-west-1",
+            "eu-west-2",
+            "eu-west-3",
+            "eu-north-1",
+            "eu-south-1",
+            "eu-south-2"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "FrenoParadaCuria",
+      "Effect": "Allow",
+      "Action": "ssm:PutParameter",
+      "Resource": "arn:aws:ssm:eu-central-1:*:parameter/curia/parada"
+    },
+    {
+      "Sid": "NadaDeIAMNiCuenta",
+      "Effect": "Deny",
+      "Action": [
+        "iam:*",
+        "organizations:*",
+        "account:*",
+        "budgets:*",
+        "sts:AssumeRole"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

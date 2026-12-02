@@ -1,0 +1,31 @@
+{
+  "aviso": "DATOS DE DEMOSTRACIÓN FICTICIOS - ESTUDIO AURELIA (SIN DATOS REALES)",
+  "estudio": "Estudio Aurelia Creativa (ficticio)",
+  "encargos": [
+    {
+      "id": "ENC-DEMO-001",
+      "cliente": "Editorial Solsticio S.L. (DEMO)",
+      "titulo": "Identidad visual y campaña de otoño",
+      "estado": "en_curso",
+      "presupuestoEur": 3200,
+      "entregaPrevista": "2026-12-10"
+    },
+    {
+      "id": "ENC-DEMO-002",
+      "cliente": "Cooperativa Brisa Verde (DEMO)",
+      "titulo": "Guion y piezas gráficas de lanzamiento",
+      "estado": "revision",
+      "presupuestoEur": 1850,
+      "entregaPrevista": "2026-12-18"
+    },
+    {
+      "id": "ENC-DEMO-003",
+      "cliente": "Museo Ficticio del Norte (DEMO)",
+      "titulo": "Catálogo interactivo de exposición",
+      "estado": "pendiente_propuesta",
+      "presupuestoEur": 4500,
+      "entregaPrevista": "2027-01-15"
+    }
+  ]
+}
+

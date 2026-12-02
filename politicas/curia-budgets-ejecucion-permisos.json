@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SoloPonerYQuitarElBloqueo",
+      "Effect": "Allow",
+      "Action": [
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::<CUENTA>:role/curia-deploy",
+        "arn:aws:iam::<CUENTA>:role/curia-run-*"
+      ],
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": "arn:aws:iam::<CUENTA>:policy/curia-budget-bloqueo"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "estudio": "Estudio Aurelia [DEMO FICTICIO]",
+  "normas": [
+    {
+      "normaId": "NORMA-01",
+      "titulo": "Principio de propuestas pendientes",
+      "articulos": {
+        "1": "Toda acción con efecto externo se registra como propuesta PENDIENTE y nunca se ejecuta de forma automática.",
+        "2": "Ningún agente puede aprobar su propia propuesta."
+      }
+    },
+    {
+      "normaId": "NORMA-02",
+      "titulo": "Control de fuentes numéricas en guiones",
+      "articulos": {
+        "1": "Toda cifra incluida en un guion debe corresponder a una entrada verificada en curia-registro.",
+        "2": "Un borrador con cifras sin fuente se marca como SIN_FUENTE y requiere revisión explícita."
+      }
+    },
+    {
+      "normaId": "NORMA-03",
+      "titulo": "Uso exclusivo de datos de demostración",
+      "articulos": {
+        "1": "Todas las lecturas de archivo se restringen al prefijo demo/.",
+        "2": "Queda prohibido almacenar credenciales reales o datos personales reales."
+      }
+    },
+    {
+      "normaId": "NORMA-04",
+      "titulo": "Intervención del Senado para riesgo alto",
+      "articulos": {
+        "1": "Las propuestas de riesgo alto requieren tres votos favorables de cuatro voces.",
+        "2": "El veto fundamentado del adversario detiene la aprobación aunque existan tres votos."
+      }
+    },
+    {
+      "normaId": "NORMA-05",
+      "titulo": "Selección económica de modelos (Tribunus)",
+      "articulos": {
+        "1": "Las tareas de clasificación y resumen breve utilizan Nova Micro.",
+        "2": "Ninguna sesión puede superar el tope de gasto estimado de 0,50 USD."
+      }
+    },
+    {
+      "normaId": "NORMA-06",
+      "titulo": "Horario operativo del estudio",
+      "articulos": {
+        "1": "Las propuestas y votaciones se realizan entre las 08:00 y las 23:00 hora de Madrid."
+      }
+    },
+    {
+      "normaId": "NORMA-07",
+      "titulo": "Citas literales en CITECHECK",
+      "articulos": {
+        "1": "Solo se citan artículos existentes en el corpus oficial del estudio.",
+        "2": "Si un artículo no existe, debe devolverse NO_EXISTE sin aproximaciones."
+      }
+    },
+    {
+      "normaId": "NORMA-08",
+      "titulo": "Propuestas visuales y multimedia",
+      "articulos": {
+        "1": "Las propuestas de imagen y subtitulado generan borradores pendientes sin publicación."
+      }
+    },
+    {
+      "normaId": "NORMA-09",
+      "titulo": "Audio de demostración",
+      "articulos": {
+        "1": "Los archivos de audio de prueba residen exclusivamente en demo/audio/."
+      }
+    },
+    {
+      "normaId": "NORMA-10",
+      "titulo": "Freno de emergencia por gasto",
+      "articulos": {
+        "1": "Si el parámetro /curia/parada vale 1, toda invocación a modelos se detiene de inmediato."
+      }
+    }
+  ]
+}

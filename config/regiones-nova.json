@@ -1,0 +1,12 @@
+{
+  "perfilInferencia": "eu.amazon.nova-lite-v1:0",
+  "modeloBase": "amazon.nova-lite-v1:0",
+  "perfilDirectorPro": "eu.amazon.nova-pro-v1:0",
+  "modeloBaseDirectorPro": "amazon.nova-pro-v1:0",
+  "regiones": [
+    "eu-central-1",
+    "eu-west-1",
+    "eu-west-3",
+    "eu-north-1"
+  ]
+}

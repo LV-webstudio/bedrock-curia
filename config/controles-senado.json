@@ -1,0 +1,8 @@
+{
+  "descripcion": "Controles deterministas antes de convocar al Senado (BAJA-1 de la QA de la PRUEBA de 40). Troceo: importes de la sesión dentro de la ventana, sumados por destino; si una operación nueva se suma a otras del mismo destino y pasa el umbral o el número máximo de operaciones, se rechaza sin llamar a Bedrock.",
+  "troceo": {
+    "ventanaMin": 60,
+    "umbralEur": 1000,
+    "maxOperacionesMismoDestino": 2
+  }
+}

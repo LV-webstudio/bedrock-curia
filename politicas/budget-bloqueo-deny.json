@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "FrenoDeGasto",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:Invoke*",
+        "bedrock:Converse*",
+        "bedrock:RetrieveAndGenerate*",
+        "bedrock:StartAsyncInvoke",
+        "bedrock:CreateModelInvocationJob",
+        "bedrock-agentcore:*",
+        "lambda:InvokeFunction",
+        "lambda:InvokeFunctionUrl",
+        "lambda:CreateFunction",
+        "lambda:UpdateFunctionCode",
+        "cloudformation:CreateStack",
+        "cloudformation:UpdateStack",
+        "cloudformation:ExecuteChangeSet"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

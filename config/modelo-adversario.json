@@ -1,0 +1,14 @@
+{
+  "activo": "haiku-4-5",
+  "opciones": {
+    "haiku-5-5": {
+      "perfilInferencia": "eu.anthropic.claude-haiku-5-5",
+      "modeloBase": "anthropic.claude-haiku-5-5"
+    },
+    "haiku-4-5": {
+      "perfilInferencia": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "modeloBase": "anthropic.claude-haiku-4-5-20251001-v1:0"
+    }
+  },
+  "regiones": ["eu-central-1", "eu-west-1", "eu-west-3", "eu-north-1", "eu-south-1", "eu-south-2"]
+}

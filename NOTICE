@@ -1,0 +1,12 @@
+Shania AI - Bedrock Curia
+Copyright 2026 Shania Webstudio
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It uses, without modifying them, open-source libraries distributed under their own licenses,
+among them AWS CDK and constructs (Apache-2.0), cdk-nag (Apache-2.0), the AWS SDK for JavaScript v3
+(Apache-2.0), the Cedar policy language WebAssembly bindings (Apache-2.0), esbuild (MIT),
+Jest and ts-jest (MIT) and TypeScript (Apache-2.0). The full list and versions are in package-lock.json.
+
+"Amazon Web Services", "AWS", "Amazon Bedrock" and "AgentCore" are trademarks of Amazon.com, Inc.
+or its affiliates. This project is independent and not endorsed by Amazon.

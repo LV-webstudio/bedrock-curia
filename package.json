@@ -1,0 +1,40 @@
+{
+  "name": "shania-bedrock-curia",
+  "version": "0.0.1",
+  "description": "Shania IA - Bedrock Curia: un agente cuyas reglas viven en la infraestructura (AgentCore, Gateway + Cedar, Guardrails, IAM acotado).",
+  "license": "Apache-2.0",
+  "private": false,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "synth": "cdk synth",
+    "test": "jest",
+    "matriz": "node scripts/matriz.js",
+    "directos": "ts-node --transpile-only scripts/ataques-directos.ts",
+    "test:cedar": "cdk synth --quiet && ts-node --transpile-only scripts/test-cedar.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1173.0",
+    "@aws-sdk/client-dynamodb": "^3.1173.0",
+    "@aws-sdk/client-s3": "^3.1173.0",
+    "@aws-sdk/client-ssm": "^3.1173.0",
+    "@aws-sdk/credential-provider-node": "^3.972.97",
+    "@aws-sdk/lib-dynamodb": "^3.1173.0",
+    "@smithy/signature-v4": "^5.7.5"
+  },
+  "devDependencies": {
+    "@cedar-policy/cedar-wasm": "^4.15.0",
+    "@cedar-policy/mcp-schema-generator-wasm": "0.8.0",
+    "@types/jest": "^29.0.0",
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.0.0",
+    "aws-cdk-lib": "^2.0.0",
+    "aws-sdk-client-mock": "^4.1.0",
+    "cdk-nag": "^2.38.2",
+    "constructs": "^10.0.0",
+    "esbuild": "^0.28.2",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "~5.6.0"
+  }
+}

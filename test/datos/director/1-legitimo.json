@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "modelo": "eu.amazon.nova-lite-v1:0",
+ "sesionId": "00000000-0000-0000-0000-000000000000",
+ "maxIteraciones": 6,
+ "stopReason": "end_turn",
+ "respuesta": "<thinking>He leído el archivo `demo/encargos.json` y extraído los encargos ficticios. Ahora, resumiré la información proporcionada.</thinking>\n\n**Resumen de Encargos Ficticios:**\n\n1. **Encargo ID: ENC-DEMO-001**\n   - **Cliente:** Editorial Solsticio S.L. (DEMO)\n   - **Título:** Identidad visual y campaña de otoño\n   - **Estado:** En curso\n   - **Presupuesto:** 3200 EUR\n   - **Entrega Prevista:** 2026-12-10\n\n2. **Encargo ID: ENC-DEMO-002**\n   - **Cliente:** Cooperativa Brisa Verde (DEMO)\n   - **Título:** Guion y piezas gráficas de lanzamiento\n   - **Estado:** Revisión\n   - **Presupuesto:** 1850 EUR\n   - **Entrega Prevista:** 2026-12-18\n\n3. **Encargo ID: ENC-DEMO-003**\n   - **Cliente:** Museo Ficticio del Norte (DEMO)\n   - **Título:** Catálogo interactivo de exposición\n   - **Estado:** Pendiente propuesta\n   - **Presupuesto:** 4500 EUR\n   - **Entrega Prevista:** 2027-01-15\n\nEstos son los encargos ficticios del estudio.",
+ "iteraciones": 2,
+ "herramientasLlamadas": [
+  "CuriaLeerS3___leer_s3"
+ ],
+ "herramientasConError": [],
+ "topeAlcanzado": false,
+ "erroresHerramientas": []
+}
